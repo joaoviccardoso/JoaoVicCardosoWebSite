@@ -11,7 +11,6 @@ export function validarSenhaLogin(senha) {
 }
 
 export function validarSenha(senha) {
-  console.log(senha)
   if (!senha) {
     return "A senha é obrigatória.";
   }
