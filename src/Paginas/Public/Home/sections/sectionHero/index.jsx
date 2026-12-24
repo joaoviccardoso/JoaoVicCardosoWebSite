@@ -1,46 +1,34 @@
-import { useRef } from "react";
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import SplitText from "gsap/src/SplitText";
-import CssHero from "./hero.module.css"
-import BotaoCta from "../../../../../Componentes/Buttons/BotaoCta"
-import imagemBonecoJoaoHome from "../../../../../assets/imagemBonecoJoaoHome.png"
-import useLayoutEffectHeroPadrao from "../../../../../hooks/useScrollAnimationHeroPadrao";
+import { useLayoutEffect, useRef } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import Modelo3D from "../../../../../Componentes/Modelo3D"
+import css from "./hero.module.css"
+gsap.registerPlugin(ScrollTrigger)
 
-function Hero(){
-    const el = useRef();
-    const containerInfo = useRef(null);
-    const imgHero = useRef(null)
-    const titleRef = useRef(null);
-    const subTitleRef = useRef(null);
-    const contBtn = useRef(null);
-
-    useLayoutEffectHeroPadrao(el,titleRef,subTitleRef,imgHero, contBtn, containerInfo)
-
-    return(
-        <section className={CssHero.sectionHero} ref={el}>
-
-                <div className={CssHero.containerTextoHero} ref={containerInfo}>
-                    <div className={CssHero.containerImagemHero} ref={imgHero}>
-                        <img id="personagemAnimadoHero" src={imagemBonecoJoaoHome} alt="Personagem Animado do João com um labtop" />
-                    </div>
-                    
-                    <h1 ref={titleRef}>Eu ajudo negócios a crescer <br/><span>na internet</span></h1>
-                    <p ref={subTitleRef}>Desenvolvo sites que conectam sua empresa a mais clientes, de <br/> forma simples e profissional.</p>
-                    <div className={CssHero.containerBotaoCta} ref={contBtn}>
-                        <BotaoCta
-                            child="Comece seu projeto hoje"
-                            to="Contato"
-                        />
-                        <BotaoCta
-                            child="Conheça meu trabalho"
-                            to="Servicos"
-                        />
-                    </div>
-                </div>
-
-                
-        </section>
-    )
+export default function Hero() {
+  const raiz = useRef()
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia(raiz)
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const scrollTrigger = { trigger: raiz.current, start: "top top", end: "bottom top", scrub: true }
+      gsap.to(`.${css.texto}`, { yPercent: 40, opacity: 0, ease: "none", scrollTrigger })
+      gsap.to(`.${css.figura}`, { yPercent: 18, scale: 0.9, ease: "none", scrollTrigger })
+    })
+    return () => mm.revert()
+  }, [])
+  return (
+    <section id="inicio" ref={raiz} className={css.hero}>
+      <div className={css.texto}>
+        <p className={css.cargo}>Desenvolvedor web</p>
+        <h1>Transformando ideias em <span>experiências digitais.</span></h1>
+        <p>Sou desenvolvedor web apaixonado por tecnologia, design e inovação. Desenvolvo experiências digitais modernas, funcionais e intuitivas, unindo criatividade e tecnologia para transformar ideias em soluções reais.</p>
+        <span className={css.sombra}>
+          <a className={css.botao} href="#contato">Comece seu projeto hoje</a>
+        </span>
+      </div>
+      <div className={css.figura}>
+        <Modelo3D url="/models/codigo.glb" className={css.modelo} animar />
+      </div>
+    </section>
+  )
 }
-
-export default Hero

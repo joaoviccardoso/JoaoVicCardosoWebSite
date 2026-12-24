@@ -1,11 +1,11 @@
-import { Route, Routes } from "react-router-dom"
+import { Route, Routes, Navigate } from "react-router-dom"
 import Layout from "./Layout/layout"
 import LayoutAdm from "./Layout/LayoutAdm"
 import Home from "./Paginas/Public/Home"
-import Contato from "./Paginas/Public/Contato"
-import Servicos from "./Paginas/Public/Servicos"
-import SobreMim from "./Paginas/Public/SobreMim"
-import Portfolio from "./Paginas/Public/portfolio"
+//import Contato from "./Paginas/Public/Contato"
+//import Servicos from "./Paginas/Public/Servicos"
+//import SobreMim from "./Paginas/Public/SobreMim"
+//import Portfolio from "./Paginas/Public/portfolio"
 import Login from "./Paginas/Autenticacao/Login"
 import Cadastro from "./Paginas/Autenticacao/Cadastro"
 import PaginaDetalheDosProjetos from "./Paginas/Public/DetalheProjeto"
@@ -64,11 +64,17 @@ function App() {
     <Routes>
         <Route element={<Layout/>}>
           <Route path="/" element={<Home/>}/>
-          <Route path="/Contato" element={<Contato/>}/>
-          <Route path="/Portfolio" element={<Portfolio/>}/>
-          <Route path="/Portfolio/:id" element={<PaginaDetalheDosProjetos/>}/>
+          {/*<Route path="/Contato" element={<Contato/>}/>
           <Route path="/Servicos" element={<Servicos/>}/>
           <Route path="/SobreMim" element={<SobreMim/>}/>
+          <Route path="/Portfolio" element={<Portfolio/>}/>*/}
+
+          <Route path="/Contato" element={<Navigate to="/#contato" replace />}/>
+          <Route path="/Portfolio" element={<Navigate to="/#projetos" replace />}/>
+          <Route path="/Servicos" element={<Navigate to="/#servicos" replace />}/>
+          <Route path="/SobreMim" element={<Navigate to="/#sobre" replace />}/>
+          
+          <Route path="/Portfolio/:id" element={<PaginaDetalheDosProjetos/>}/>
           <Route path="/EmDensenvolvimento" element={<PaginaEmDesenvilvimento/>}/>
           <Route path="/Login" element={<Login/>}/>
           <Route path="/Cadastro" element={<Cadastro/>}/>

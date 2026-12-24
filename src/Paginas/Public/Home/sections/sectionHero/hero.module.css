@@ -1,188 +1,72 @@
-.sectionHero{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 6rem 10rem 8rem 10rem;
-    height: 110vh;
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  min-height: 100svh;
+  padding: 9rem 8vw 4rem;
+  overflow: hidden;
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 100%, #0f7a57, #062a1f 45%, #0a0a0a 80%);
 }
 
-.sectionHero::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: rgba(0, 255, 80, 0.1);
-
-    animation: scanline 6s linear infinite;
+.texto,
+.figura {
+  will-change: transform;
 }
 
-.containerTextoHero span{
-    display: block;
-    color: var(--verde);
+.texto h1 {
+  margin: 1rem 0;
+  font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+  line-height: 1.05;
 }
 
-@keyframes scanline {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100vh); }
+.texto h1 span {
+  display: block;
+  color: #10a372;
 }
 
-.sectionHero::before{
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(0, 255, 80, 0.03) 1px, transparent 3px),
-        linear-gradient(90deg, rgba(0, 255, 80, 0.03) 1px, transparent 3px);
-    background-size: 60px 60px;
-    height: 100vh;
-    pointer-events: none;
+.texto p {
+  max-width: 55ch;
+  line-height: 1.6;
 }
 
-.containerImagemHero{
-    position: relative;
-    top: 38px;
-    display: flex;
-    justify-content: start;
-    width: 100%;
-    margin: 0;
+.texto .cargo {
+  color: #2fd39a;
 }
 
-.containerImagemHero img {
-    margin: 0;
-    max-width: 100%;
-    height: auto;
+/* A sombra fica no elemento de fora para o clip-path não cortá-la */
+.sombra {
+  display: inline-block;
+  margin-top: 2rem;
+  filter: drop-shadow(5px 5px 0 #fff);
 }
 
-.containerTextoHero{
-    width: 100%;
-    position: sticky;
-    top: 0;
-    transform-origin: center;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    gap: 1rem;
-    z-index: 10;
+.botao {
+  display: inline-block;
+  padding: 1rem 1.5rem;
+  background: #000;
+  color: #fff;
+  font-family: inherit;
+  text-decoration: none;
+  clip-path: polygon(10px 0, 100% 0, 100% 70%, calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 
-.containerTextoHero h1{
-    line-height: 1;
+.figura {
+  border: 1px solid #1d5b45;
+  border-radius: 8px;
+  background:
+    linear-gradient(#1d5b4530 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, #1d5b4530 1px, transparent 1px) 0 0 / 32px 32px;
 }
 
-.containerBotaoCta{
-    width: 92%;
-    display: flex;
-    align-items: start;
-    gap: 7rem;
-    margin: 1rem 0 5rem 0;
+.modelo {
+  height: min(50vh, 420px);
 }
 
-/*desktop*/
-@media(max-width: 1440px){
-    .sectionHero{
-        padding: 0 8rem;
-        height: 100vh;
-    }
-
-    .containerImagemHero{
-        width: 100%;
-        top: 25px;
-    }
-
-    .containerImagemHero img{
-        width: 150px;
-    }
-}
-
-/*notebook*/
-@media(max-width: 1024px){
-    .containerImagemHero{
-        top: 25px;
-    }
-
-    .sectionHero{
-        padding: 0 4rem;
-    }
-}
-
-/*Tablet*/
-@media(max-width: 768px){
-    .sectionHero{
-        display: flex;
-        flex-direction: column;
-        padding: 0 2rem;
-        margin-top: 2rem;
-    }
-
-    .containerTextoHero{
-        position: relative;
-        display: flex;
-        align-items: center;
-        text-align: center;
-        gap: 1rem;
-    }
-
-    .containerImagemHero img{
-        width: 150px;
-    }
-
-    .containerImagemHero{
-        width: 70%;
-        top: 25px;
-    }
-
-    .containerBotaoCta{
-        width: 100%;
-        align-items: center;
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-    }
-}
-
-/*Celular grande*/
-@media(max-width: 480px){  
-    .sectionHero{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-
-        height: 100vh;
-    }
-
-    .containerImagemHero{
-        top: 25px;
-        width: 50%;
-    }
-
-    .containerImagemHero img{
-        width: 100px;
-    }
-}
-
-/*Celular pequeno*/
-@media(max-width: 350px){
-    .sectionHero{
-        padding: 0 24px;
-    }
-
-    .containerTextoHero p{
-        font-size: var(--font-size-md);
-        padding:0;
-    }
-}
-
-@media(max-width: 300px){
-    .containerTextoHero h1{
-        font-size: var(--font-size-2xl);
-    }
-
-    .containerTextoHero p{
-        font-size: var(--font-size-sm);
-        padding:0;
-    }
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 8rem 1.5rem 3rem;
+  }
 }

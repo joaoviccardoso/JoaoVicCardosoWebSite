@@ -1,0 +1,13 @@
+.secao{position:relative;z-index:1;padding:5rem 1.5rem;text-align:center;color:#fff;background:#0a0a0a;border-radius:32px 32px 0 0;box-shadow:0 -30px 60px #000a}
+.secao h2{font-size:clamp(1.8rem,3.5vw,3rem);max-width:22ch;margin:0 auto 1rem}
+.secao h2 span{color:#10a372}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2rem;max-width:860px;margin:3rem auto 0}
+.card{height:380px;perspective:1000px;cursor:pointer}
+.miolo{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s}
+.virado .miolo,.card:focus-within .miolo{transform:rotateY(180deg)}
+@media(hover:hover){.card:hover .miolo{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:1.5rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(#0d2a20,#07130f);border:1px solid #1d5b45;clip-path:polygon(0 0,85% 0,100% 8%,100% 100%,15% 100%,0 92%)}
+.face img{width:100%;height:230px;object-fit:contain}
+.verso{transform:rotateY(180deg);background:#0f5c42}
+.verso a{color:#fff;font-weight:700}
+@media(prefers-reduced-motion:reduce){.miolo{transition:none}}
