@@ -1,12 +1,21 @@
-.faco{padding:5rem 8vw;text-align:center;color:#fff;background:#10a372}
-.faco h2{font-size:clamp(2rem,4vw,3rem)}
+/* Verde contínuo atrás de "O que eu faço" e do contato */
+.fundo{padding-bottom:4rem;background:#10b981}
+.faco{padding:5rem 8vw 3rem;text-align:center;color:#fff}
+.faco h2{max-width:24ch;margin:0 auto 1rem;font-family:var(--fonte-titulo,inherit);font-size:clamp(2rem,3.8vw,3.6rem);font-weight:800;line-height:1.1;text-wrap:balance}
+.faco h2 span{color:#04241a}
+.intro{max-width:62ch;margin:0 auto;font-size:clamp(1rem,1.4vw,1.35rem);line-height:1.45;text-wrap:balance}
 .acordeao{display:flex;gap:.5rem;height:420px;contain:layout paint;margin-top:2rem}
 .painel{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;padding:1rem;overflow:hidden;text-align:left;font:inherit;color:#fff;cursor:pointer;border:1px solid #fff4;background:#07261c center/cover;transition:flex .5s ease}
 .painel span{opacity:0;max-height:0;transition:opacity .3s}
 .ativo{flex:4}
 .ativo span{opacity:1;max-height:5rem}
-.contato{display:grid;grid-template-columns:2fr 3fr;margin:3rem auto;width:min(1100px,100% - 2rem);border-radius:8px;overflow:hidden;background:var(--color-componente,#141414)}
-.info{padding:2rem;background:var(--color-gradienteVerdeBottom,#0f5c42)}
-.form{padding:2rem}
+.contato{display:grid;grid-template-columns:2fr 3fr;margin:0 auto;width:min(1100px,100% - 2rem);border-radius:16px;overflow:hidden;background:#0a0a0a;border:1px solid #ffffff59;box-shadow:0 0 0 8px #ffffff26,0 32px 70px -12px #002418bf}
+.info{padding:2rem;background:linear-gradient(160deg,#0b4a35,#04201700 140%),#062c20}
+.info>*{background:transparent!important}
+.form{padding:2rem;background:#0a0a0a}
+.form>*{background:transparent!important}
+.form input:not([type=radio]):not([type=checkbox]),.form textarea,.form select{background:#161d1a;border:1px solid #3d5c50;color:#fff}
+.form input:focus,.form textarea:focus,.form select:focus{outline:2px solid #10b981;outline-offset:2px;border-color:#10b981}
+.form input[type=radio],.form input[type=checkbox]{accent-color:#10b981}
 @media(max-width:750px){.acordeao{flex-direction:column;height:560px}.contato{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.painel{transition:none}}

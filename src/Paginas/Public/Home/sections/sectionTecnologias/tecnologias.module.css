@@ -1,7 +1,85 @@
-.secao{--larg:320px;--passo:220px;position:relative;height:100vh;overflow:hidden;color:#fff;background:linear-gradient(35deg,#10b981,#0a0a0a 70%)}
-.titulo{position:absolute;z-index:1;top:6rem;left:8vw;max-width:36ch}
-.trilho{display:flex;align-items:flex-start;width:max-content;margin:0;padding:35vh 10vw 0;list-style:none}
-.item{width:var(--larg);flex-shrink:0;text-align:center;margin-top:calc(var(--i) * var(--passo))}
-.icone{display:block;width:100%;height:240px;object-fit:contain}
-@media(max-width:600px){.secao{--larg:220px;--passo:180px}.icone{height:180px}.titulo{left:1.5rem;right:1.5rem}}
-@media(prefers-reduced-motion:reduce){.secao{height:auto;padding:6rem 1rem}.titulo{position:static}.trilho{width:auto;flex-wrap:wrap;justify-content:center;padding:0}.item{margin-top:0}}
+.secaoHabilidades{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    width: 100vw; 
+    height: 100vh;
+    /* preto -> verde, com paradas intermediárias para não marcar faixas */
+    background: linear-gradient(180deg, #0a0a0a 0%, #0a100d 12%, #0a241b 30%, #0c4632 50%, #0e7553 70%, #10a070 86%, #10b981 100%);
+}
+
+.wrapper h2{color: var(--branco-menosBranco); max-width:24ch;margin:0 auto 1rem;font-family:var(--fonte-titulo,inherit);font-size:clamp(2rem,3.8vw,3.6rem);font-weight:800;line-height:1.1;text-wrap:balance}
+.wrapper h2 span{display:block;color:#10b981}
+.intro{max-width:62ch;margin:0 auto;font-size:clamp(1rem,1.4vw,1.35rem);line-height:1.45;text-wrap:balance}
+
+.header {
+    width: 100vw;          /* ocupa tela inteira */
+    text-align: center;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* 🔥 importante */
+}
+
+.ulListaHabilidades {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: top;   
+    justify-content: center;
+    width: max-content;  
+}
+
+.ulListaHabilidades div{
+    display: flex;
+}
+
+.divs1, .divs2, .divs3, .divs4,.divs5,.divs6,.divs7,.divs8, .divs9{
+    min-width: 450px;
+    height: 450px;
+    flex-shrink: 0;
+}
+
+.divs1 { transform: translateY(50px)  translateX(200px);    }
+.divs2 { transform: translateY(500px) translateX(170px);  }
+.divs3 { transform: translateY(960px) translateX(150px);  }
+.divs4 { transform: translateY(50px) translateX(-300px);;  }
+.divs5 { transform: translateY(1400px) translateX(-300px);  }
+.divs6 { transform: translateY(500px) translateX(-750px);  }
+.divs7 { transform: translateY(950px)  translateX(-800px);  }
+.divs8 { transform: translateY(1400px) translateX(-820px); }
+.divs9 { transform: translateY(1900px) translateX(-820px); }
+
+@media(max-width: 1440px){
+
+}
+
+@media(max-width: 480px){
+    .ulListaHabilidades{
+        gap: 0rem;                     
+    }
+    .header{ transform: translateY(0px) translateX(-910px); }
+
+    .secaoHabilidades div{
+        text-align: center;
+        margin: 1rem auto 2rem auto;
+    }
+
+    .divs1 { transform: translateY(0px) translateX(350px);    }
+    .divs2 { transform: translateY(300px) translateX(350px);  }
+    .divs3 { transform: translateY(570px) translateX(350px);  }
+    .divs4 { transform: translateY(150px) translateX(250px);  }
+    .divs5 { transform: translateY(420px) translateX(250px);  }
+    .divs6 { transform: translateY(1120px) translateX(-500px);  }
+    .divs7 { transform: translateY(830px) translateX(-420px);;  }
+    .divs8 { transform: translateY(700px) translateX(-250px); }
+    .divs9 { transform: translateY(1050px) translateX(-600px); }
+    
+    .divs1, .divs2, .divs3, .divs4,.divs5,.divs6,.divs7,.divs8, .divs9{
+        min-width: 250px;
+        height: 250px;
+        flex-shrink: 0;
+    }
+}

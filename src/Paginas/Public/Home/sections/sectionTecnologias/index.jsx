@@ -1,71 +1,149 @@
-import { useLayoutEffect, useRef } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import Modelo3D from "../../../../../Componentes/Modelo3D"
+import CssHabilidades from "./tecnologias.module.css"
+import MinhasHabilidades from "../../../../../Componentes/ComponetesCards/MinhasHabilidades";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import imgHtml from "../../../../../assets/html.svg"
+import imgCss from "../../../../../assets/css.svg"
+import imgJs from "../../../../../assets/js.svg"
+import imgReact from "../../../../../assets/react.svg"
+import imgNode from "../../../../../assets/node.svg"
 import imgUiUx from "../../../../../assets/ui-ux.svg"
 import imgBootstrap from "../../../../../assets/bootstrap.svg"
 import imgFigma from "../../../../../assets/figma.svg"
 import imgGitHub from "../../../../../assets/github.svg"
-import css from "./tecnologias.module.css"
 
-gsap.registerPlugin(ScrollTrigger)
+function SecaoHabilidades(){
+    const containerPai = useRef(null)
+    const el = useRef(null);
 
-const techs = [
-  { nome: "HTML", modelo: "html" },
-  { nome: "CSS", modelo: "css" },
-  { nome: "JS", modelo: "js" },
-  { nome: "React.js", modelo: "react" },
-  { nome: "Node", modelo: "node" },
-  { nome: "TS", modelo: "ts" },
-  { nome: "MongoDB", modelo: "mongodb" },
-  { nome: "UI/UX", img: imgUiUx },
-  { nome: "Bootstrap", img: imgBootstrap },
-  { nome: "Figma", img: imgFigma },
-  { nome: "GitHub", img: imgGitHub },
-]
+    useLayoutEffect(() => {
+        gsap.registerPlugin(ScrollTrigger);
 
-export default function Tecnologias() {
-  const secao = useRef(null)
-  const trilho = useRef(null)
+        let ctx;
 
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia()
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const itens = trilho.current.children
-      gsap.to(trilho.current, {
-        x: () => -(trilho.current.scrollWidth - window.innerWidth),
-        y: () => -(itens[itens.length - 1].offsetTop - itens[0].offsetTop),
-        ease: "none",
-        scrollTrigger: {
-          trigger: secao.current,
-          start: "top top",
-          end: () => `+=${trilho.current.scrollWidth}`,
-          pin: true,
-          anticipatePin: 1,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      })
-    })
-    return () => mm.revert()
-  }, [])
+        const images = el.current.querySelectorAll("img");
+        let loaded = 0;
 
-  return (
-    <section id="tecnologias" ref={secao} className={css.secao}>
-      <header className={css.titulo}>
-        <h2>Habilidades técnicas</h2>
-        <p>Tecnologias e ferramentas que utilizo para criar experiências digitais.</p>
-      </header>
-      <ul ref={trilho} className={css.trilho}>
-        {techs.map(({ nome, modelo, img }, i) => (
-          <li key={nome} className={css.item} style={{ "--i": i }}>
-            <h3>{nome}</h3>
-            {modelo
-              ? <Modelo3D url={`/models/${modelo}.glb`} className={css.icone} />
-              : <img src={img} alt="" loading="lazy" decoding="async" className={css.icone} />}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
+        images.forEach((img) => {
+            if (img.complete) {
+                loaded++;
+            } else {
+                img.onload = check;
+            }
+        });
+
+        function check() {
+            loaded++;
+            if (loaded === images.length) initAnimation();
+        }
+
+        if (loaded === images.length) initAnimation();
+
+        function initAnimation() {
+            ctx = gsap.context(() => {
+
+                gsap.to(el.current, {
+                    x: () => -(el.current.scrollWidth - window.innerWidth),
+                    y: () => -(el.current.scrollWidth * 0.5), 
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: containerPai.current,
+                        pin: true,
+                        start: "top top",
+                        end: () => `+=${el.current.scrollWidth}`, 
+                        scrub: 1,
+                        invalidateOnRefresh: true
+                    }
+            });
+        });
+
+        ScrollTrigger.refresh();
+        }
+
+        return () => {
+            if (ctx) ctx.revert();
+        };
+
+    }, []);
+        
+    
+
+    return(
+        <section className={CssHabilidades.secaoHabilidades} ref={containerPai}>
+            
+            <div ref={el} className={CssHabilidades.wrapper}>
+                <h2>Além do código, <span>existe uma história.</span></h2>
+                <p className={CssHabilidades.intro}>Sou desenvolvedor, focado em criar soluções eficientes, aprimorar minhas habilidades e acompanhar a evolução da tecnologia.</p>
+                <ul className={CssHabilidades.ulListaHabilidades}>
+
+                    <li className={CssHabilidades.divs1}>
+                        <MinhasHabilidades
+                            img={imgHtml}
+                            alt="Imagem da tecnologia HTML"
+                        />
+                    </li>
+
+                    <li className={CssHabilidades.divs2}>
+                        <MinhasHabilidades
+                            img={imgCss}
+                            alt="Imagem da tecnologia CSS"
+                        />
+                    </li>
+
+                    <li className={CssHabilidades.divs3}>
+                        <MinhasHabilidades
+                            img={imgJs}
+                            alt="Imagem da tecnologia JS"
+                        />
+                    </li>
+
+                    <li className={CssHabilidades.divs4}>
+                        <MinhasHabilidades
+                            img={imgReact}
+                            alt="Imagem da tecnologia React"
+                        />
+                    </li>
+
+                    <li className={CssHabilidades.divs5}>
+                        <MinhasHabilidades
+                            img={imgNode}
+                            alt="Imagem da tecnologia node"
+                        />
+                    </li>
+
+                    <li className={CssHabilidades.divs6}>
+                        <MinhasHabilidades
+                            img={imgUiUx}
+                            alt="Imagem da tecnologia UI e UX"
+                        />
+                    </li>
+
+                    <li className={CssHabilidades.divs7}>
+                        <MinhasHabilidades
+                            img={imgBootstrap}
+                            alt="Imagem da tecnologia Bootstrap"
+                        />
+                    </li>
+
+                    <li className={CssHabilidades.divs8}>
+                        <MinhasHabilidades
+                            img={imgFigma}
+                            alt="Imagem da tecnologia Figma"
+                        />
+                    </li>
+
+                    <li className={CssHabilidades.divs9}>
+                        <MinhasHabilidades
+                            img={imgGitHub}
+                            alt="Imagem da tecnologia GitHub"
+                        />
+                    </li>
+                </ul>
+            </div>
+            
+        </section>
+    )
 }
+
+export default SecaoHabilidades

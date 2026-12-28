@@ -6,6 +6,7 @@
     justify-content: space-around;
     height: 100px;
     margin: 1.5rem 0 0 0;
+    padding-bottom: 1rem;
     background: #000;
     position: relative;
     z-index: 10;

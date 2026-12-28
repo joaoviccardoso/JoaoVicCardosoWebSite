@@ -23,10 +23,10 @@ export default function Faco() {
     return () => io.disconnect()
   }, [])
   return (
-    <>
+    <div className={css.fundo}>
       <section ref={secao} id="servicos" className={css.faco}>
-        <h2>O que eu faço</h2>
-        <p>Desenvolvimento de sites, landing pages, sistemas web, dashboards e soluções personalizadas.</p>
+        <h2>O que <span>eu faço</span></h2>
+        <p className={css.intro}>Desenvolvimento de sites, landing pages, sistemas web, dashboards e soluções personalizadas.</p>
         <div className={css.acordeao}>
           {servicos.map(([titulo, texto], i) => (
             <button key={titulo} type="button" aria-expanded={ativo === i}
@@ -43,6 +43,6 @@ export default function Faco() {
         <div className={css.info}><MeusContato /></div>
         <div className={css.form}><Formulario /></div>
       </section>
-    </>
+    </div>
   )
 }
