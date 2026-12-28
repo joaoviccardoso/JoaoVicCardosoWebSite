@@ -20,14 +20,27 @@ export default function Hero() {
     <section id="inicio" ref={raiz} className={css.hero}>
       <div className={css.texto}>
         <p className={css.cargo}>Desenvolvedor web</p>
-        <h1>Transformando ideias em <span>experiências digitais.</span></h1>
-        <p>Sou desenvolvedor web apaixonado por tecnologia, design e inovação. Desenvolvo experiências digitais modernas, funcionais e intuitivas, unindo criatividade e tecnologia para transformar ideias em soluções reais.</p>
+        <h1>Transformando<br />ideias em <span>experiências digitais.</span></h1>
+        <p className={css.descricao}>Sou desenvolvedor web apaixonado por tecnologia, design e inovação. Desenvolvo experiências digitais modernas, funcionais e intuitivas, unindo criatividade e tecnologia para transformar ideias em soluções reais.</p>
         <span className={css.sombra}>
           <a className={css.botao} href="#contato">Comece seu projeto hoje</a>
         </span>
       </div>
-      <div className={css.figura}>
-        <Modelo3D url="/models/codigo.glb" className={css.modelo} animar />
+
+      <figure className={css.figura}>
+        <div className={css.palco}>
+          <Modelo3D url="/models/codigo.glb" className={css.modelo} animar />
+        </div>
+        <figcaption className={css.legenda}>
+          <span>Fig. 01</span>
+          <span aria-hidden="true">/</span>
+          <span>Código em forma</span>
+        </figcaption>
+      </figure>
+
+      <div className={css.faixa}>
+        <span>Portfólio</span>
+        <span>Design × Tecnologia</span>
       </div>
     </section>
   )

@@ -1,13 +1,14 @@
 .hero {
+  position: relative; /* referência da faixa inferior */
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1fr) 29vw;
   align-items: center;
   gap: 3rem;
   min-height: 100svh;
-  padding: 9rem 8vw 4rem;
+  padding: 9rem 8.5vw 6.5rem 8vw;
   overflow: hidden;
   color: #fff;
-  background: radial-gradient(ellipse at 50% 100%, #0f7a57, #062a1f 45%, #0a0a0a 80%);
+  background: radial-gradient(ellipse 85% 100% at 50% 105%, #0f7a57, #08452f 35%, #062a1f 55%, #0a0a0a 90%);
 }
 
 .texto,
@@ -15,10 +16,34 @@
   will-change: transform;
 }
 
+.cargo,
+.legenda,
+.faixa {
+  font-family: var(--fonte-mono, ui-monospace, "Cascadia Mono", Consolas, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.texto .cargo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: clamp(0.7rem, 0.8vw, 0.95rem);
+  color: #2fd39a;
+}
+
+.cargo::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
 .texto h1 {
-  margin: 1rem 0;
-  font-size: clamp(2.2rem, 4.5vw, 4.5rem);
-  line-height: 1.05;
+  margin: 1.25rem 0;
+  font-size: clamp(2.2rem, 4.3vw, 5.2rem);
+  line-height: 1.08;
 }
 
 .texto h1 span {
@@ -26,13 +51,12 @@
   color: #10a372;
 }
 
-.texto p {
-  max-width: 55ch;
-  line-height: 1.6;
-}
-
-.texto .cargo {
-  color: #2fd39a;
+.texto .descricao {
+  max-width: 56ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.15vw, 1.35rem);
+  line-height: 1.7;
+  color: #d5dfdb;
 }
 
 /* A sombra fica no elemento de fora para o clip-path não cortá-la */
@@ -42,31 +66,103 @@
   filter: drop-shadow(5px 5px 0 #fff);
 }
 
+.sombra:focus-within {
+  outline: 2px solid #2fd39a;
+  outline-offset: 8px;
+}
+
 .botao {
   display: inline-block;
-  padding: 1rem 1.5rem;
+  padding: 1.1em 1.4em;
   background: #000;
   color: #fff;
   font-family: inherit;
+  font-size: clamp(1rem, 1.4vw, 1.5rem);
   text-decoration: none;
-  clip-path: polygon(10px 0, 100% 0, 100% 70%, calc(100% - 10px) 100%, 0 100%, 0 10px);
+  clip-path: polygon(16px 0, 100% 0, 100% 68%, calc(100% - 16px) 100%, 0 100%, 0 16px);
 }
 
 .figura {
-  border: 1px solid #1d5b45;
-  border-radius: 8px;
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  border: 1px solid #1d5b4580;
+  border-radius: 12px;
   background:
-    linear-gradient(#1d5b4530 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, #1d5b4530 1px, transparent 1px) 0 0 / 32px 32px;
+    linear-gradient(#1d5b4533 1px, transparent 1px) 0 0 / 2.6vw 2.6vw,
+    linear-gradient(90deg, #1d5b4533 1px, transparent 1px) 0 0 / 2.6vw 2.6vw,
+    radial-gradient(circle, #0f4d3766, transparent 70%),
+    #07150fb3;
+}
+
+/* Cantoneiras nos quatro cantos */
+.figura::after {
+  --c: #3f8f72;
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c) 0 0) left top / 12px 1px,
+    linear-gradient(var(--c) 0 0) left top / 1px 12px,
+    linear-gradient(var(--c) 0 0) right top / 12px 1px,
+    linear-gradient(var(--c) 0 0) right top / 1px 12px,
+    linear-gradient(var(--c) 0 0) left bottom / 12px 1px,
+    linear-gradient(var(--c) 0 0) left bottom / 1px 12px,
+    linear-gradient(var(--c) 0 0) right bottom / 12px 1px,
+    linear-gradient(var(--c) 0 0) right bottom / 1px 12px;
+  background-repeat: no-repeat;
+}
+
+/* Palco mais alto que o quadro: o símbolo cresce sem usar transform: scale (sem borrar) */
+.palco {
+  position: absolute;
+  inset: -9% 0;
 }
 
 .modelo {
-  height: min(50vh, 420px);
+  width: 100%;
+  height: 100%;
+}
+
+.legenda {
+  position: absolute;
+  left: 11%;
+  bottom: 9%;
+  display: flex;
+  gap: 0.75em;
+  font-size: clamp(0.6rem, 0.65vw, 0.8rem);
+  color: #8fb3a5;
+}
+
+.faixa {
+  position: absolute;
+  left: 8vw;
+  right: 8.5vw;
+  bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ffffff55;
+  font-size: clamp(0.65rem, 0.7vw, 0.85rem);
+  color: #d5dfdb;
 }
 
 @media (max-width: 850px) {
   .hero {
-    grid-template-columns: 1fr;
-    padding: 8rem 1.5rem 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8rem 1.5rem 6rem;
+  }
+
+  .figura {
+    background-size: 32px 32px, 32px 32px, auto, auto;
+  }
+
+  .faixa {
+    left: 1.5rem;
+    right: 1.5rem;
   }
 }

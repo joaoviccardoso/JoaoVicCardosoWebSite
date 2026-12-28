@@ -1,13 +1,68 @@
 .secao{position:relative;z-index:1;padding:5rem 1.5rem;text-align:center;color:#fff;background:#0a0a0a;border-radius:32px 32px 0 0;box-shadow:0 -30px 60px #000a}
-.secao h2{font-size:clamp(1.8rem,3.5vw,3rem);max-width:22ch;margin:0 auto 1rem}
-.secao h2 span{color:#10a372}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:2rem;max-width:860px;margin:3rem auto 0}
-.card{height:380px;perspective:1000px;cursor:pointer}
-.miolo{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s}
-.virado .miolo,.card:focus-within .miolo{transform:rotateY(180deg)}
-@media(hover:hover){.card:hover .miolo{transform:rotateY(180deg)}}
-.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:1.5rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(#0d2a20,#07130f);border:1px solid #1d5b45;clip-path:polygon(0 0,85% 0,100% 8%,100% 100%,15% 100%,0 92%)}
-.face img{width:100%;height:230px;object-fit:contain}
-.verso{transform:rotateY(180deg);background:#0f5c42}
+.secao h2{max-width:24ch;margin:0 auto 1rem;font-family:var(--fonte-titulo,inherit);font-size:clamp(2rem,3.8vw,3.6rem);font-weight:800;line-height:1.1;text-wrap:balance}
+.secao h2 span{display:block;color:#10a372}
+.intro{max-width:62ch;margin:0 auto;font-size:clamp(1rem,1.4vw,1.35rem);line-height:1.45;text-wrap:balance}
+
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:3.5rem 5rem;margin-top:4rem}
+.card,.esqueleto{width:100%;aspect-ratio:385/517}
+.esqueleto{background:#0f1c17;border-radius:8px}
+.card{container-type:inline-size;perspective:1200px;cursor:pointer;text-align:left}
+.card:focus-visible{outline:2px solid #2fd39a;outline-offset:14px}
+.miolo{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.virado .miolo{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.frente{transform:rotateY(0deg)}
+.verso{transform:rotateY(180deg)}
+.face h3,.face h4,.face p{margin:0;font-family:var(--fonte-titulo,inherit)}
+.face p{font-family:inherit;font-size:max(12px,3.3cqw);line-height:1.45}
+
+/* Moldura em pseudo-elementos: o clip-path não corta a aba do número */
+.face::before,.face::after{content:"";position:absolute;z-index:-1}
+.face::before{inset:0;background:linear-gradient(#12a878,#0a5c42)}
+/* Base verde deslocada + corpo preto de pontas retas, com o corte no canto superior direito */
+.frente{background:linear-gradient(#14b585,#0a6b4c) left bottom/98.5% calc(100% - 22cqw) no-repeat;border-radius:3cqw}
+.frente::before,.frente::after{clip-path:polygon(0 0,calc(100% - 11cqw) 0,100% 18cqw,100% 100%,0 100%)}
+.frente::before{inset:0 0 3.4cqw 2cqw;background:#14b585}
+.frente::after{inset:1px 1px calc(3.4cqw + 1px) calc(2cqw + 1px);background:#000}
+.verso::before{clip-path:polygon(11cqw 0,100% 0,100% 100%,0 100%,0 18cqw);border-radius:8px}
+
+.face .titulo{margin:3cqw 6cqw 0;padding:3cqw;background:#0f1c17;text-align:center;font-size:5.6cqw;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 13cqw) 0,100% 100%,0 100%)}
+.frente .titulo{padding-left:22cqw}
+.verso .titulo{margin-inline:3cqw;padding-right:22cqw;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+
+.numero,.aba{position:absolute;z-index:2;top:-6.5cqw;width:30cqw;height:28.5cqw;background:#0f1c17}
+.numero{left:-4cqw;display:grid;place-items:center;font-size:10cqw;font-weight:900}
+.aba{right:-4cqw}
+.numero::before,.aba::before{content:"";position:absolute;width:5cqw;height:11cqw;bottom:3cqw;border-bottom:2px solid #12a878}
+.numero::before{left:2cqw;border-left:2px solid #12a878;border-radius:0 0 0 6px}
+.aba::before{right:2cqw;border-right:2px solid #12a878;border-radius:0 0 6px}
+
+.tela{flex:1;min-height:0;padding:9cqw 2cqw 0}
+.tela img{width:100%;height:100%;object-fit:contain}
+.legenda{position:relative;margin:-5cqw 5cqw 7.8cqw 6cqw;padding:7cqw 5cqw;min-height:40cqw;box-sizing:border-box;background:#0f1c17;clip-path:polygon(0 0,calc(100% - 8cqw) 0,100% 8cqw,100% 100%,0 100%)}
+.legenda h4{margin-bottom:4cqw;font-size:4.6cqw}
+.legenda p,.sobre p,.caixa p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.legenda::before{content:"";position:absolute;top:3cqw;left:3cqw;width:15cqw;height:2px;background:repeating-linear-gradient(90deg,#12a878 0 3px,#0000 3px 4px)}
+.legenda::after{content:"";position:absolute;left:2cqw;bottom:2cqw;width:5cqw;height:13cqw;border-left:2px solid #12a878;border-bottom:2px solid #12a878;border-radius:0 0 0 6px}
+
+.verso{align-items:center;gap:2.5cqw;padding-bottom:4cqw;text-align:center}
+.verso .titulo{align-self:stretch}
+.verso h4{font-size:6cqw;text-transform:uppercase}
+.sobre{align-self:stretch;padding:0 5cqw;text-align:left}
+.sobre h4{margin-bottom:2cqw;text-transform:none}
+.verso .caixa,.stack{width:calc(100% - 8cqw);box-sizing:border-box;background:#0f1c17;clip-path:polygon(7% 0,93% 0,100% 20%,100% 80%,93% 100%,7% 100%,0 80%,0 20%)}
+.verso .caixa{padding:4cqw 5cqw}
+.caixa p{-webkit-line-clamp:5}
+.stack{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3cqw;margin:0;padding:3cqw;list-style:none;font-weight:700;font-size:max(12px,3.5cqw)}
+.stack img{display:block;width:9cqw;height:9cqw;object-fit:contain}
+.links{display:flex;gap:6cqw;margin-top:auto}
 .verso a{color:#fff;font-weight:700}
+
+/* Detalhes: tracejado do número, linha do título, canto e anel da legenda */
+.numero::after{content:"";position:absolute;top:3cqw;left:2cqw;width:14cqw;height:2px;background:repeating-linear-gradient(90deg,#12a878 0 3px,#0000 3px 4px)}
+.frente .titulo{position:relative}
+.frente .titulo::after{content:"";position:absolute;right:7cqw;top:1.5cqw;width:2px;height:11cqw;background:#12a878;transform:rotate(-41deg)}
+.corte{position:absolute;top:2.5cqw;right:2.5cqw;width:7cqw;height:15cqw;background:#12a878;clip-path:polygon(0 0,3px 0,100% calc(100% - 8cqw),100% 100%,calc(100% - 2px) 100%,calc(100% - 2px) calc(100% - 8cqw + 1px))}
+.anel{position:absolute;right:3cqw;bottom:3cqw;width:4cqw;height:4cqw;border:2px solid #12a878;border-right-color:#0000;border-radius:50%}
+@media(max-width:760px){.grade{grid-template-columns:minmax(0,360px)}}
 @media(prefers-reduced-motion:reduce){.miolo{transition:none}}
