@@ -1,34 +1,26 @@
 import LinkParaNavegacao from '../Links/link'
 import BtnLogin from '../../Buttons/BotaoLogin'
 
+// "/#id" funciona de qualquer rota: volta para a home e vai até a seção
+const links = [
+    ["Home", "/"],
+    ["Portfólio", "/#projetos"],
+    ["Sobre mim", "/#sobre"],
+    ["Tecnologias", "/#tecnologiasSecao"],
+    ["Contato", "/#contato"],
+]
+
 function ListaNav({className}){
     return(
         <>
-            <LinkParaNavegacao
-                child="Home"
-                to="/"
-                className={className}
-            />
-            <LinkParaNavegacao
-                child="Serviços"
-                to="/Servicos"
-                className={className}
-            />
-            <LinkParaNavegacao
-                child="Sobre mim"
-                to="/SobreMim"
-                className={className}
-            />
-            <LinkParaNavegacao
-                child="Portfólio"
-                to="/Portfolio"
-                className={className}
-            />
-            <LinkParaNavegacao
-                child="Contato"
-                to="/Contato"
-                className={className}
-            />
+            {links.map(([texto, caminho]) => (
+                <LinkParaNavegacao
+                    key={caminho}
+                    child={texto}
+                    to={caminho}
+                    className={className}
+                />
+            ))}
             <div>
                 <BtnLogin/>
             </div>

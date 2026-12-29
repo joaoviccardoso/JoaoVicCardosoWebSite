@@ -70,7 +70,7 @@ function SecaoHabilidades(){
     
 
     return(
-        <section className={CssHabilidades.secaoHabilidades} ref={containerPai}>
+        <section className={CssHabilidades.secaoHabilidades} ref={containerPai} id="tecnologiasSecao">
             
             <div ref={el} className={CssHabilidades.wrapper}>
                 <h2>Além do código, <span>existe uma história.</span></h2>

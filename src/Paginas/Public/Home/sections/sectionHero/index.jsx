@@ -27,7 +27,7 @@ export default function Hero() {
         </span>
       </div>
 
-      <figure className={css.figura}>
+      <figure className={css.figura} data-pouso>
         <div className={css.palco}>
           <Modelo3D url="/models/codigo.glb" className={css.modelo} animar />
         </div>

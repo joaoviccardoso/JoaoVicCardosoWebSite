@@ -3,12 +3,21 @@
 .faco{padding:5rem 8vw 3rem;text-align:center;color:#fff}
 .faco h2{max-width:24ch;margin:0 auto 1rem;font-family:var(--fonte-titulo,inherit);font-size:clamp(2rem,3.8vw,3.6rem);font-weight:800;line-height:1.1;text-wrap:balance}
 .faco h2 span{color:#04241a}
-.intro{max-width:62ch;margin:0 auto;font-size:clamp(1rem,1.4vw,1.35rem);line-height:1.45;text-wrap:balance}
+.intro{max-width:62ch;margin:0 auto;color:#04241a;font-size:clamp(1rem,1.4vw,1.35rem);font-weight:600;line-height:1.45;text-wrap:balance}
 .acordeao{display:flex;gap:.5rem;height:420px;contain:layout paint;margin-top:2rem}
-.painel{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;padding:1rem;overflow:hidden;text-align:left;font:inherit;color:#fff;cursor:pointer;border:1px solid #fff4;background:#07261c center/cover;transition:flex .5s ease}
-.painel span{opacity:0;max-height:0;transition:opacity .3s}
-.ativo{flex:4}
-.ativo span{opacity:1;max-height:5rem}
+
+.painel{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:1.25rem 1rem;overflow:hidden;text-align:left;font:inherit;color:#fff;cursor:pointer;border:1px solid #fff4;border-radius:12px;background:var(--imagem,none) center/cover #07261c;transition:flex .5s ease,border-color .3s}
+/* Escurecimento da base, separado da imagem */
+.painel::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0a26 30%,#04241ad9 68%,#0a0a0af7)}
+.painel strong,.painel span{position:relative;z-index:1;text-shadow:0 1px 8px #000c}
+.painel strong{font-family:var(--fonte-titulo,inherit);font-size:1.1rem;font-weight:800;line-height:1.2;letter-spacing:.01em}
+.painel span{display:block;max-width:34ch;max-height:0;overflow:hidden;opacity:0;color:#e8fff6;font-size:clamp(.95rem,1.1vw,1.1rem);font-weight:500;line-height:1.5;transition:opacity .2s}
+.painel:focus-visible{outline:3px solid #04241a;outline-offset:-5px;border-color:#fff}
+.painel.ativo{flex:4;border-color:#a7f3d0}
+.ativo strong{font-size:clamp(1.4rem,2vw,1.9rem)}
+.ativo strong::before{content:"";display:block;width:2.5rem;height:3px;margin-bottom:.75rem;background:#10b981}
+.ativo span{max-height:6rem;margin-top:.4rem;opacity:1;transition:opacity .35s .2s}
+
 .contato{display:grid;grid-template-columns:2fr 3fr;margin:0 auto;width:min(1100px,100% - 2rem);border-radius:16px;overflow:hidden;background:#0a0a0a;border:1px solid #ffffff59;box-shadow:0 0 0 8px #ffffff26,0 32px 70px -12px #002418bf}
 .info{padding:2rem;background:linear-gradient(160deg,#0b4a35,#04201700 140%),#062c20}
 .info>*{background:transparent!important}
@@ -17,5 +26,16 @@
 .form input:not([type=radio]):not([type=checkbox]),.form textarea,.form select{background:#161d1a;border:1px solid #3d5c50;color:#fff}
 .form input:focus,.form textarea:focus,.form select:focus{outline:2px solid #10b981;outline-offset:2px;border-color:#10b981}
 .form input[type=radio],.form input[type=checkbox]{accent-color:#10b981}
-@media(max-width:750px){.acordeao{flex-direction:column;height:560px}.contato{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.painel{transition:none}}
+
+/* Desktop: painéis fechados com título na vertical, sem quebrar palavras */
+@media(min-width:751px){
+  .painel:not(.ativo){align-items:center}
+  .painel:not(.ativo) strong{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+  .painel:not(.ativo) span{position:absolute}
+}
+@media(max-width:750px){
+  .acordeao{flex-direction:column;height:560px}
+  .painel{padding:.75rem 1rem}
+  .contato{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.painel,.painel span,.ativo span{transition:none}}
