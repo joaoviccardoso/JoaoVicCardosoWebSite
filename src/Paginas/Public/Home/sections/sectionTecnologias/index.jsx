@@ -66,8 +66,46 @@ function SecaoHabilidades(){
         };
 
     }, []);
-        
-    
+
+    // Entrada dos cards. Anima o <div> de dentro do <li>:
+    // o <li> guarda a posição (CSS) e o wrapper pertence ao pin/scrub.
+    useLayoutEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const itens = el.current.querySelectorAll("li");
+        const cards = Array.from(itens, (li) => li.firstElementChild);
+        const escondido = { autoAlpha: 0, scale: 0.85, y: 40 };
+
+        gsap.set(cards, escondido);
+
+        // IntersectionObserver enxerga o movimento diagonal (transform) nos dois eixos
+        const observer = new IntersectionObserver((entradas) => {
+            entradas.forEach(({ target, isIntersecting, intersectionRatio }) => {
+                const card = target.firstElementChild;
+
+                if (intersectionRatio >= 0.2) {
+                    gsap.to(card, { autoAlpha: 1, scale: 1, y: 0, duration: 0.6, ease: "power2.out", overwrite: true });
+                } else if (!isIntersecting) {
+                    // saiu da tela: prepara para entrar de novo
+                    gsap.set(card, { ...escondido, overwrite: true });
+                }
+            });
+        }, { threshold: [0, 0.25] });
+
+        itens.forEach((li) => observer.observe(li));
+
+        return () => {
+            observer.disconnect();
+            gsap.killTweensOf(cards);
+            gsap.set(cards, { clearProps: "all" });
+        };
+    }, []);
+
+    const habilidades = [
+        [imgHtml, "HTML"], [imgCss, "CSS"], [imgJs, "JS"],
+        [imgReact, "React"], [imgNode, "Node"], [imgUiUx, "UI e UX"],
+        [imgBootstrap, "Bootstrap"], [imgFigma, "Figma"], [imgGitHub, "GitHub"],
+    ];
 
     return(
         <section className={CssHabilidades.secaoHabilidades} ref={containerPai} id="tecnologiasSecao">
@@ -76,69 +114,11 @@ function SecaoHabilidades(){
                 <h2>Além do código, <span>existe uma história.</span></h2>
                 <p className={CssHabilidades.intro}>Sou desenvolvedor, focado em criar soluções eficientes, aprimorar minhas habilidades e acompanhar a evolução da tecnologia.</p>
                 <ul className={CssHabilidades.ulListaHabilidades}>
-
-                    <li className={CssHabilidades.divs1}>
-                        <MinhasHabilidades
-                            img={imgHtml}
-                            alt="Imagem da tecnologia HTML"
-                        />
-                    </li>
-
-                    <li className={CssHabilidades.divs2}>
-                        <MinhasHabilidades
-                            img={imgCss}
-                            alt="Imagem da tecnologia CSS"
-                        />
-                    </li>
-
-                    <li className={CssHabilidades.divs3}>
-                        <MinhasHabilidades
-                            img={imgJs}
-                            alt="Imagem da tecnologia JS"
-                        />
-                    </li>
-
-                    <li className={CssHabilidades.divs4}>
-                        <MinhasHabilidades
-                            img={imgReact}
-                            alt="Imagem da tecnologia React"
-                        />
-                    </li>
-
-                    <li className={CssHabilidades.divs5}>
-                        <MinhasHabilidades
-                            img={imgNode}
-                            alt="Imagem da tecnologia node"
-                        />
-                    </li>
-
-                    <li className={CssHabilidades.divs6}>
-                        <MinhasHabilidades
-                            img={imgUiUx}
-                            alt="Imagem da tecnologia UI e UX"
-                        />
-                    </li>
-
-                    <li className={CssHabilidades.divs7}>
-                        <MinhasHabilidades
-                            img={imgBootstrap}
-                            alt="Imagem da tecnologia Bootstrap"
-                        />
-                    </li>
-
-                    <li className={CssHabilidades.divs8}>
-                        <MinhasHabilidades
-                            img={imgFigma}
-                            alt="Imagem da tecnologia Figma"
-                        />
-                    </li>
-
-                    <li className={CssHabilidades.divs9}>
-                        <MinhasHabilidades
-                            img={imgGitHub}
-                            alt="Imagem da tecnologia GitHub"
-                        />
-                    </li>
+                    {habilidades.map(([img, nome], i) => (
+                        <li key={nome} className={CssHabilidades[`divs${i + 1}`]}>
+                            <MinhasHabilidades img={img} alt={`Imagem da tecnologia ${nome}`} />
+                        </li>
+                    ))}
                 </ul>
             </div>
             

@@ -50,6 +50,18 @@ function Tecnologia({ valor }) {
   )
 }
 
+function Dica({ texto }) {
+  return (
+    <span className={css.dica} aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.6-6.4" />
+        <path d="M21 3v6h-6" />
+      </svg>
+      {texto}
+    </span>
+  )
+}
+
 function Card({ numero, nome, resumo, imagem, objetivo, tecnologias, link, github, status, ano, papel, destaques }) {
   const [virado, setVirado] = useState(false)
   const alternar = () => setVirado((v) => !v)
@@ -82,6 +94,7 @@ function Card({ numero, nome, resumo, imagem, objetivo, tecnologias, link, githu
           <div className={css.tela}>
             {imagem && <img src={imagem} width="340" height="470" alt={`Tela do projeto ${nome}`} loading="lazy" decoding="async" />}
           </div>
+          <Dica texto="Toque para virar" />
           <div className={css.legenda}>
             <span className={css.corte} aria-hidden="true" />
             <span className={css.anel} aria-hidden="true" />
@@ -139,6 +152,7 @@ function Card({ numero, nome, resumo, imagem, objetivo, tecnologias, link, githu
               </a>
             ))}
           </div>
+          <Dica texto="Toque para voltar" />
         </div>
       </div>
     </article>
